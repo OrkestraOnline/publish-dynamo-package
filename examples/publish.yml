@@ -1,0 +1,24 @@
+# Example workflow: publish a Dynamo package to Orkestra when a release is tagged.
+# Copy into .github/workflows/ in your package repo.
+name: Publish package to Orkestra
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish to Orkestra
+        uses: OrkestraOnline/publish-dynamo-package@v1
+        with:
+          api-key: ${{ secrets.ORKESTRA_API_KEY }}
+          package-path: ./dist/MyPackage
+          targets: ${{ vars.ORKESTRA_HUB }}     # a hub GUID or "Hub Name"
+          # version defaults to pkg.json; to drive it from the git tag instead:
+          # version: ${{ github.ref_name }}
+          # write-version: true

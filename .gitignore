@@ -1,0 +1,9 @@
+node_modules/
+*.log
+.DS_Store
+
+# IDE / editor
+.vs/
+.vscode/
+.idea/
+*.user

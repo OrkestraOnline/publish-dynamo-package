@@ -1,0 +1,69 @@
+name: "Publish Dynamo Package to Orkestra"
+description: "Publish a Dynamo package to your Orkestra hubs/workspaces from CI using an Orkestra API key."
+author: "Orkestra"
+branding:
+  icon: "upload-cloud"
+  color: "blue"
+
+inputs:
+  api-key:
+    description: "Orkestra API key (a USER key with the packages:write scope). Store it in a secret."
+    required: true
+  package-path:
+    description: "Path to the package folder (the folder containing pkg.json)."
+    required: true
+  targets:
+    description: "Comma/newline-separated hub or workspace targets: GUIDs or 'Hub' / 'Hub/Workspace' names."
+    required: true
+  version:
+    description: "Override the version (default: read from pkg.json)."
+    required: false
+    default: ""
+  write-version:
+    description: "When true and 'version' is set, rewrite pkg.json's version before zipping (changes the hash)."
+    required: false
+    default: "false"
+  allow-workspace-override:
+    description: "Allow detaching a workspace from hub package inheritance."
+    required: false
+    default: "false"
+  force-republish:
+    description: "Overwrite an existing same-name+version entry that has a different hash."
+    required: false
+    default: "false"
+  dry-run:
+    description: "Compute the hash and resolve targets, but do not upload or publish."
+    required: false
+    default: "false"
+  fail-on-partial:
+    description: "Fail the job if any target fails to publish."
+    required: false
+    default: "true"
+  api-url:
+    description: "Orkestra API base URL."
+    required: false
+    default: "https://api.orkestra.online/prod"
+  change-note:
+    description: "Change note recorded in package history."
+    required: false
+    default: ""
+
+outputs:
+  hash:
+    description: "The package content hash."
+  name:
+    description: "The published package name."
+  version:
+    description: "The published package version."
+  deduplicated:
+    description: "true if the upload was skipped because the hash already existed."
+  size-bytes:
+    description: "Registered package size in bytes."
+  file-count:
+    description: "Registered package file count."
+  results:
+    description: "JSON array of per-target results."
+
+runs:
+  using: "node20"
+  main: "src/index.js"

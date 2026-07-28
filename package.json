@@ -1,0 +1,14 @@
+{
+  "name": "publish-dynamo-package",
+  "version": "1.0.0",
+  "description": "GitHub Action to publish a Dynamo package to Orkestra hubs/workspaces via an API key.",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node test/hash.test.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
